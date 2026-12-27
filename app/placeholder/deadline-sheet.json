@@ -1,0 +1,54 @@
+{
+    "frameWidth":  104,
+    "frameHeight":  80,
+    "feetY":  76,
+    "facing":  "right",
+    "bodyCenterX":  40,
+    "animations":  {
+                       "idle":  {
+                                    "row":  0,
+                                    "frames":  4,
+                                    "frameMs":  140
+                                },
+                       "walk":  {
+                                    "row":  1,
+                                    "frames":  4,
+                                    "frameMs":  140
+                                },
+                       "run":  {
+                                   "row":  2,
+                                   "frames":  4,
+                                   "frameMs":  140
+                               },
+                       "stopwatch":  {
+                                         "row":  3,
+                                         "frames":  4,
+                                         "frameMs":  140
+                                     },
+                       "megaphone":  {
+                                         "row":  4,
+                                         "frames":  4,
+                                         "frameMs":  140
+                                     },
+                       "whip":  {
+                                    "row":  5,
+                                    "frames":  4,
+                                    "frameMs":  140
+                                },
+                       "airhorn":  {
+                                       "row":  6,
+                                       "frames":  4,
+                                       "frameMs":  140
+                                   },
+                       "coffee":  {
+                                      "row":  7,
+                                      "frames":  4,
+                                      "frameMs":  140
+                                  },
+                       "celebrate":  {
+                                         "row":  8,
+                                         "frames":  4,
+                                         "frameMs":  140
+                                     }
+                   }
+}

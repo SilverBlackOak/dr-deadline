@@ -1,0 +1,6 @@
+target/
+webview-data/
+.claude/
+*.log
+*.zip
+*.exe

@@ -1,0 +1,20 @@
+{
+  "productName": "Dr. Deadline",
+  "mainBinaryName": "DrDeadline",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "AI Punisher",
+    "shortDescription": "Dr. Deadline desktop pet",
+    "resources": {
+      "../plugin/.claude-plugin/marketplace.json": "plugin/.claude-plugin/marketplace.json",
+      "../plugin/.claude-plugin/plugin.json": "plugin/.claude-plugin/plugin.json",
+      "../plugin/hooks/hooks.json": "plugin/hooks/hooks.json",
+      "../plugin/hooks/register.ts": "plugin/hooks/register.ts"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "installerHooks": "installer/hooks.nsh" }
+    }
+  }
+}

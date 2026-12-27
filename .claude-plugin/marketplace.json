@@ -1,0 +1,6 @@
+{
+  "name": "ai-punisher",
+  "description": "Local parts of the AI Punisher desktop pet",
+  "owner": { "name": "AI Punisher" },
+  "plugins": [ { "name": "punisher-signals", "source": "./plugin", "description": "Start and stop signals for the AI Punisher desktop pet" } ]
+}

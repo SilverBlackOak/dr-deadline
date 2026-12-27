@@ -1,0 +1,38 @@
+{
+    "stopwatch":  [
+                      "Placeholder: stopwatch 1",
+                      "Placeholder: stopwatch 2"
+                  ],
+    "megaphone":  [
+                      "Placeholder: megaphone 1",
+                      "Placeholder: megaphone 2"
+                  ],
+    "airhorn":  [
+                    "Placeholder: airhorn 1",
+                    "Placeholder: airhorn 2"
+                ],
+    "whip":  [
+                 "Placeholder: whip 1",
+                 "Placeholder: whip 2"
+             ],
+    "coffee":  [
+                   "Placeholder: coffee 1",
+                   "Placeholder: coffee 2"
+               ],
+    "started":  [
+                    "Placeholder: started 1",
+                    "Placeholder: started 2"
+                ],
+    "finished":  [
+                     "Placeholder: finished 1",
+                     "Placeholder: finished 2"
+                 ],
+    "waiting":  [
+                    "Placeholder: waiting 1",
+                    "Placeholder: waiting 2"
+                ],
+    "failed":  [
+                   "Placeholder: failed 1",
+                   "Placeholder: failed 2"
+               ]
+}

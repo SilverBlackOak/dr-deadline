@@ -1,0 +1,6 @@
+{
+  "name": "punisher-signals",
+  "version": "0.1.0",
+  "description": "Tells the AI Punisher desktop pet when Claude starts, stops or waits. Sends a state, a session id and a time to this PC only.",
+  "author": { "name": "AI Punisher" }
+}

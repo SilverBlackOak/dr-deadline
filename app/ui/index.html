@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+<canvas id="c"></canvas>
+<script>
+// Only draws. Everything is decided in Rust and arrives in real screen pixels, so nothing is ever stretched.
+const c = document.getElementById('c'), g = c.getContext('2d'), sheet = new Image()
+let s = null
+
+function wrap(text, width) {
+  const lines = []
+  let line = ''
+  for (const w of text.split(/\s+/)) {
+    const t = line ? line + ' ' + w : w
+    if (line && g.measureText(t).width > width) { lines.push(line); line = w } else line = t
+  }
+  return [...lines, line]
+}
+// b: text, l/r the sides it may use, y the edge nearest to him, up: grows upwards, x his centre, u one unit at 100 %
+function bubble(b) {
+  const u = b.u, pad = 8 * u, lh = 18 * u, tail = 7 * u
+  g.font = `600 ${14 * u}px "Segoe UI", sans-serif`
+  g.textBaseline = 'middle'; g.textAlign = 'center'
+  const lines = wrap(b.text, b.r - b.l - 2 * pad - 4 * u)
+  const w = Math.ceil(Math.max(...lines.map(l => g.measureText(l).width)) + 2 * pad), h = lines.length * lh + pad
+  const x = Math.round(Math.max(b.l + u, Math.min(b.r - w - u, b.x - w / 2)))
+  const y = Math.round(b.up ? b.y - tail - h : b.y + tail)
+  const tx = Math.max(x + 12 * u, Math.min(x + w - 12 * u, b.x)), base = b.up ? y + h : y, tip = b.up ? base + tail : base - tail
+  g.beginPath(); g.roundRect(x, y, w, h, 7 * u)
+  g.fillStyle = '#fff'; g.strokeStyle = '#1b1b22'; g.lineWidth = 2 * u
+  g.stroke(); g.fill()
+  g.beginPath(); g.moveTo(tx - 6 * u, base); g.lineTo(tx, tip); g.lineTo(tx + 6 * u, base); g.stroke(); g.fill()
+  g.fillStyle = '#1b1b22'
+  lines.forEach((l, i) => g.fillText(l, x + w / 2, y + pad / 2 + lh * (i + .5)))
+}
+// A small jagged star of cracks, in art-sized pixels.
+const CRACK = [[0,0],[1,0],[2,-1],[3,-1],[4,-2],[-1,0],[-2,1],[-3,1],[-4,2],[0,-1],[-1,-2],[-1,-3],[-2,-4],[0,1],[1,2],[1,3],[2,4],[2,1],[3,2],[-2,-1],[-3,-2]]
+function crack([x, y], k) {
+  g.fillStyle = '#fff'
+  for (const [a, b] of CRACK) g.fillRect(x + a * k - k / 2 | 0, (y + b * k - k / 2 | 0) + 1, k + 1, k + 1)
+  g.fillStyle = '#1b1b22'
+  for (const [a, b] of CRACK) g.fillRect(x + a * k - k / 2 | 0, y + b * k - k / 2 | 0, k, k)
+}
+function paint() {
+  g.setTransform(1, 0, 0, 1, 0, 0)
+  g.clearRect(0, 0, c.width, c.height)
+  if (!s || !sheet.complete) return
+  g.imageSmoothingEnabled = false
+  g.setTransform(s.dir * s.k, 0, 0, s.k, s.x, s.y)
+  g.drawImage(sheet, s.f * s.w, s.row * s.h, s.w, s.h, -s.cx, -s.feet, s.w, s.h)
+  g.setTransform(1, 0, 0, 1, 0, 0)
+  if (s.crack) crack(s.crack, s.k)
+  if (s.b) bubble(s.b)
+}
+window.draw = n => { s = n; paint() }
+new ResizeObserver(([e]) => {
+  const d = e.devicePixelContentBoxSize[0]
+  c.width = d.inlineSize; c.height = d.blockSize; paint()
+}).observe(c, { box: 'device-pixel-content-box' })
+sheet.onload = paint
+sheet.src = 'sheet.png'
+</script>
